@@ -1,0 +1,20 @@
+## Performance Report
+
+### Comparison of Execution Times
+
+| Processing Type | Time (seconds) |
+|-----------------|----------------|
+| Sequential      | 1.40           |
+| Parallel (1)    | 2.71           |
+| Parallel (2)    | 2.38           |
+| Parallel (4)    | 1.67           |
+| Parallel (8)    | 1.96           |
+| Distributed (2) | 1.98           |
+
+### Best Number of Workers
+
+The optimal number of workers for parallel processing was found to be 4, with an execution time of 1.67 seconds. This is likely because the machine running the script has 4 physical CPU cores, and matching the number of workers to the number of cores minimizes the overhead of context switching while maximizing parallel execution. Using more workers than available cores (e.g., 8 workers) leads to a decrease in performance due to the increased overhead of managing the processes.
+
+### Performance Discussion
+
+Parallelism significantly improved the performance of the image processing task compared to the single-worker parallel execution. The best parallel time (1.67s with 4 workers) was a considerable improvement over the single-worker time (2.71s). However, the sequential processing time (1.40s) was surprisingly faster than the best parallel time. This suggests that the overhead of creating and managing the processes in the parallel implementation outweighs the benefits of parallel execution for this specific task and dataset size. The main bottleneck in this process is likely the I/O operations (reading and writing images from the disk). While parallelism can help with CPU-bound tasks, the benefits are limited when the process is constrained by disk speed. The distributed version, while conceptually powerful, also suffers from overhead, including communication and data serialization, which is why its performance is similar to the 2-worker parallel version.
